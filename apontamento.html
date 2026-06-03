@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Agrisolo - Apontamentos</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f57c00" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #111;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BARRA SUPERIOR ────────────────────────────────── */
+
+    .top-bar {
+      width: 100%;
+      height: 94px;
+      background: #f57c00;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 28px;
+    }
+
+    .top-content {
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-left {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-agrisolo {
+      display: block;
+      height: 50px;
+      max-width: 220px;
+      object-fit: contain;
+    }
+
+    .saudacao-top {
+      flex: 1;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .horario-top {
+      flex-shrink: 0;
+      font-size: 20px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .horario-top strong {
+      font-weight: 700;
+    }
+
+    /* ── CONTAINER ─────────────────────────────────────── */
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    .titulo-pagina {
+      font-size: 30px;
+      font-weight: 700;
+      color: #111;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* ── GRID 3 COLUNAS ────────────────────────────────── */
+
+    .apontamento-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(440px, 1fr) 240px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── COLUNA ESQUERDA: CARD HORÍMETRO ───────────────── */
+
+    .horimetro-card {
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .horimetro-card-titulo {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111;
+      border-bottom: 2px solid #f57c00;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .horimetro-atual-wrap {
+      margin-bottom: 18px;
+    }
+
+    .label-sm {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .horimetro-atual-valor {
+      font-size: 44px;
+      font-weight: 700;
+      color: #1565c0;
+      line-height: 1;
+    }
+
+    .horimetro-details {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ececec;
+    }
+
+    .info-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .info-label {
+      color: #777;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .info-valor {
+      font-weight: 600;
+      color: #111;
+      text-align: right;
+    }
+
+    /* form input dentro do card */
+    .horimetro-input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .horimetro-ref-label {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .input-horimetro-final {
+      width: 100%;
+      height: 62px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-size: 22px;
+      text-align: center;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .input-horimetro-final:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+    }
+
+    /* botões do card horímetro */
+    .horimetro-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── COLUNA CENTRAL: SERVIÇO ───────────────────────── */
+
+    .col-central {
+      display: flex;
+      justify-content: center;
+    }
+
+    .servico-card {
+      width: 100%;
+      max-width: 620px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 26px 28px;
+    }
+
+    .servico-titulo {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111;
+      border-bottom: 2px solid #f57c00;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .form-apontamento {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .fase-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .select-codigo {
+      width: 100%;
+      height: 66px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-size: 20px;
+      outline: none;
+      background: #ffffff;
+      cursor: pointer;
+      color: #111;
+    }
+
+    .select-codigo:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .label-observacao,
+    .label-horario-final {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .textarea-observacao {
+      width: 100%;
+      min-height: 100px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 16px;
+      outline: none;
+      background: #ffffff;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .textarea-observacao:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+    }
+
+    .andamento-box {
+      width: 100%;
+      border: 2px solid #f57c00;
+      border-radius: 10px;
+      background: #fff8f0;
+      padding: 14px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #e65100;
+    }
+
+    .input-horario-final {
+      width: 100%;
+      height: 66px;
+      border: 1px solid #d0d0d0;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-size: 20px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .input-horario-final:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+    }
+
+    /* ── COLUNA DIREITA: BOTÕES ────────────────────────── */
+
+    .col-acoes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── BOTÕES COMUNS ─────────────────────────────────── */
+
+    .btn-primary {
+      width: 100%;
+      height: 66px;
+      border: none;
+      border-radius: 10px;
+      background: #1565c0;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      width: 100%;
+      height: 58px;
+      border: 1px solid #1565c0;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #1565c0;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      height: 58px;
+      border: 1px solid #aaa;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #333;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.98);
+    }
+
+    .btn-acao {
+      width: 100%;
+      height: 66px;
+      border: 1px solid #aaa;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #333;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-acao:active {
+      background: #1565c0;
+      color: #ffffff;
+      border-color: #1565c0;
+      transform: scale(0.98);
+    }
+
+    .btn-acao:focus-visible {
+      outline: 3px solid rgba(21, 101, 192, 0.25);
+      outline-offset: 2px;
+    }
+
+    .btn-acao.bloqueado {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: auto;
+      background: #ffffff;
+      color: #777;
+      border-color: #bbb;
+    }
+
+    .btn-acao.bloqueado:active {
+      background: #ffffff;
+      color: #777;
+      border-color: #bbb;
+      transform: none;
+    }
+
+    /* ── ÁREA DE IMPRESSÃO ─────────────────────────────── */
+
+    #areaImpressao {
+      display: none;
+    }
+
+    @media print {
+      body > * { display: none !important; }
+
+      #areaImpressao {
+        display: block !important;
+        font-family: Arial, sans-serif;
+        color: #000;
+        background: #fff;
+        padding: 24px;
+      }
+
+      .print-titulo { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 18px; }
+      .print-info { font-size: 13px; line-height: 2; border: 1px solid #000; padding: 10px 14px; margin-bottom: 20px; }
+      .print-subtitulo { font-size: 15px; font-weight: bold; margin-bottom: 8px; }
+      .print-tabela { width: 100%; border-collapse: collapse; font-size: 12px; }
+      .print-tabela th, .print-tabela td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
+      .print-tabela th { background: #f0f0f0; font-weight: bold; }
+      .print-rodape { margin-top: 20px; font-size: 11px; color: #555; text-align: right; }
+    }
+
+    /* ── TABLET ────────────────────────────────────────── */
+
+    @media (min-width: 769px) and (max-width: 1180px) {
+      .top-bar { height: 90px; padding: 0 16px; }
+      .logo-agrisolo { height: 46px; max-width: 200px; }
+      .saudacao-top { font-size: 17px; }
+      .horario-top { font-size: 15px; }
+
+      .container { padding: 24px 16px 40px; }
+      .titulo-pagina { font-size: 26px; margin-bottom: 20px; }
+
+      .apontamento-grid {
+        grid-template-columns: 280px minmax(340px, 1fr) 200px;
+        gap: 18px;
+      }
+
+      .horimetro-card, .servico-card { padding: 20px 22px; }
+      .horimetro-atual-valor { font-size: 36px; }
+      .select-codigo, .input-horario-final { height: 60px; font-size: 17px; }
+      .btn-primary { height: 60px; font-size: 18px; }
+      .btn-acao { height: 60px; font-size: 17px; }
+      .input-horimetro-final { height: 58px; font-size: 20px; }
+    }
+
+    /* ── MOBILE ─────────────────────────────────────────── */
+
+    @media (max-width: 768px) {
+      .top-bar { height: 90px; padding: 0 12px; }
+      .logo-agrisolo { height: 40px; max-width: 160px; }
+      .saudacao-top { font-size: 13px; }
+      .horario-top { font-size: 12px; }
+
+      .container { padding: 20px 14px 40px; }
+      .titulo-pagina { font-size: 24px; margin-bottom: 18px; }
+
+      .apontamento-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Mobile order: service → horímetro → buttons */
+      .col-horimetro { order: 2; }
+      .col-central   { order: 1; }
+      .col-acoes     { order: 3; flex-direction: row; gap: 12px; }
+
+      .horimetro-card, .servico-card { padding: 18px 18px; }
+      .horimetro-atual-valor { font-size: 36px; }
+      .select-codigo, .input-horario-final { height: 58px; font-size: 17px; padding: 0 14px; }
+      .btn-primary { height: 60px; font-size: 18px; }
+      .btn-acao { height: 58px; font-size: 17px; }
+      .input-horimetro-final { height: 58px; font-size: 20px; }
+      .textarea-observacao { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-bar">
+    <div class="top-content">
+      <div class="logo-left">
+        <img
+          class="logo-agrisolo"
+          src="https://agrisolo.com.br/_fotos/_logo/a17db59a94096c31570284e6a339a61e.png"
+          alt="Agrisolo"
+        />
+      </div>
+
+      <div class="saudacao-top" id="usuarioBox">Olá --</div>
+
+      <div class="horario-top" id="horarioBox">
+        <strong>Horário:</strong> --:--:--
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="titulo-pagina">Apontamentos</div>
+
+    <div class="apontamento-grid">
+
+      <!-- ── COLUNA ESQUERDA: HORÍMETRO FINAL ────────── -->
+      <section class="col-horimetro">
+        <div class="horimetro-card">
+          <div class="horimetro-card-titulo">Registrar horímetro final</div>
+
+          <div class="horimetro-atual-wrap">
+            <span class="label-sm">Horímetro atual</span>
+            <div class="horimetro-atual-valor" id="horimetroAtualValor">--</div>
+          </div>
+
+          <div class="horimetro-details">
+            <div class="info-linha">
+              <span class="info-label">Anterior:</span>
+              <span class="info-valor" id="horimetroAnteriorDisplay">--</span>
+            </div>
+            <div class="info-linha">
+              <span class="info-label">Total trabalhado:</span>
+              <span class="info-valor" id="totalTrabalhadoDisplay">--</span>
+            </div>
+            <div class="info-linha">
+              <span class="info-label">Data:</span>
+              <span class="info-valor" id="dataRegistroDisplay">--</span>
+            </div>
+            <div class="info-linha">
+              <span class="info-label">Horário de entrada:</span>
+              <span class="info-valor" id="horarioEntradaDisplay">--</span>
+            </div>
+            <div class="info-linha">
+              <span class="info-label">Horário de saída:</span>
+              <span class="info-valor" id="horarioSaidaDisplay">--</span>
+            </div>
+          </div>
+
+          <!-- Formulário: registrar novo horímetro final -->
+          <div id="horimetroFinalForm">
+            <div class="horimetro-input-wrap">
+              <span class="horimetro-ref-label">
+                Horímetro inicial: <strong id="horimetroInicialRef">--</strong>
+              </span>
+              <input
+                class="input-horimetro-final"
+                id="horimetroFinal"
+                type="text"
+                inputmode="decimal"
+                placeholder="Inserir horímetro final"
+                autocomplete="off"
+              />
+            </div>
+            <button class="btn-primary" type="button" id="btnRegistrarHorimetroFinal">
+              Registrar horímetro final
+            </button>
+          </div>
+
+          <!-- Ações após registro -->
+          <div id="horimetroFinalInfo" style="display: none;">
+            <!-- elementos ocultos para compatibilidade com JS -->
+            <div id="horimetroFinalValorExibido" style="display:none;"></div>
+            <div id="horimetroFinalTexto" style="display:none;"></div>
+
+            <div class="horimetro-btns">
+              <button class="btn-outline" type="button" id="btnAlterarHorimetroFinal">
+                Alterar horímetro
+              </button>
+              <button class="btn-primary" type="button" id="btnImprimir">
+                Salvar na planilha
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── COLUNA CENTRAL: SERVIÇO ──────────────────── -->
+      <section class="col-central">
+        <div class="servico-card">
+          <div class="servico-titulo">Serviço</div>
+
+          <div class="form-apontamento">
+            <!-- Fase 1: selecionar serviço -->
+            <div class="fase-container" id="faseInicio">
+              <select class="select-codigo" id="codigoSelect">
+                <option value="">Selecione o serviço</option>
+                <option value="1 - Abastecimento">1 - Abastecimento</option>
+                <option value="139 - Aguardando caminhão com motor ligado">139 - Aguardando caminhão com motor ligado</option>
+                <option value="183 - Carregando caminhão">183 - Carregando caminhão</option>
+                <option value="240 - DDS">240 - DDS</option>
+                <option value="217 - Checklist">217 - Checklist</option>
+              </select>
+
+              <!-- Observação só para código 183 -->
+              <div class="campo-grupo" id="grupoObservacao" style="display: none;">
+                <label class="label-observacao" for="observacaoCarregamento">Observação</label>
+                <textarea
+                  class="textarea-observacao"
+                  id="observacaoCarregamento"
+                  placeholder="Digite uma observação sobre o carregamento"
+                ></textarea>
+              </div>
+
+              <button class="btn-primary" type="button" id="btnInicio">Registrar início</button>
+            </div>
+
+            <!-- Fase 2: serviço em andamento -->
+            <div class="fase-container" id="faseFinal" style="display: none;">
+              <div class="andamento-box" id="andamentoBox">Em andamento: --</div>
+
+              <div class="campo-grupo">
+                <label class="label-horario-final" for="horarioFinal">Horário final</label>
+                <input
+                  class="input-horario-final"
+                  id="horarioFinal"
+                  type="time"
+                />
+              </div>
+
+              <button class="btn-primary" type="button" id="btnFinal">Registrar final</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── COLUNA DIREITA: NAVEGAÇÃO ────────────────── -->
+      <section class="col-acoes">
+        <button class="btn-acao" type="button" id="btnVoltar">Voltar</button>
+        <button class="btn-acao" type="button" id="btnHistorico">Histórico</button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- elementos ocultos mantidos para compatibilidade com JS existente -->
+  <div id="historicoLista"  style="display:none;"></div>
+  <div id="dadosCracha"     style="display:none;"></div>
+  <div id="dadosUsuario"    style="display:none;"></div>
+  <div id="dadosTurno"      style="display:none;"></div>
+  <div id="dadosOrimetro"   style="display:none;"></div>
+
+  <script>
+    var cracha   = localStorage.getItem("agrisolo_cracha");
+    var usuario  = localStorage.getItem("agrisolo_usuario");
+    var turno    = localStorage.getItem("agrisolo_turno");
+    var orimetro = localStorage.getItem("agrisolo_orimetro");
+
+    if (!cracha || !usuario || !turno || !orimetro) {
+      alert("Dados iniciais não encontrados. Por favor, preencha as informações na página inicial.");
+      window.location.href = "index.html";
+    }
+
+    // Saudação na barra + elementos ocultos de compatibilidade
+    document.getElementById("usuarioBox").textContent = "Olá " + usuario;
+    document.getElementById("dadosCracha").textContent   = cracha;
+    document.getElementById("dadosUsuario").textContent  = usuario;
+    document.getElementById("dadosTurno").textContent    = turno;
+    document.getElementById("dadosOrimetro").textContent = orimetro;
+    document.getElementById("horimetroInicialRef").textContent = orimetro;
+
+    // ── Relógio ────────────────────────────────────────
+    function atualizarHorario() {
+      var agora = new Date();
+      var h = agora.toLocaleTimeString("pt-BR", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      document.getElementById("horarioBox").innerHTML = "<strong>Horário:</strong> " + h;
+    }
+    atualizarHorario();
+    setInterval(atualizarHorario, 1000);
+
+    // ── Fases do serviço ───────────────────────────────
+
+    function mostrarFaseInicio() {
+      document.getElementById("faseInicio").style.display = "";
+      document.getElementById("faseFinal").style.display  = "none";
+      document.getElementById("horarioFinal").value = "";
+      document.getElementById("grupoObservacao").style.display = "none";
+      document.getElementById("observacaoCarregamento").value = "";
+    }
+
+    function mostrarFaseFinal(apontamento) {
+      document.getElementById("faseInicio").style.display = "none";
+      document.getElementById("faseFinal").style.display  = "";
+      document.getElementById("andamentoBox").textContent = "Em andamento: " + apontamento.codigo;
+    }
+
+    function verificarEmAndamento() {
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      var idx = lista.findIndex(function(a) { return a.status === "em_andamento"; });
+      if (idx !== -1) {
+        mostrarFaseFinal(lista[idx]);
+      } else {
+        mostrarFaseInicio();
+      }
+    }
+
+    // ── Histórico (mantido, atualiza elemento oculto) ──
+
+    function carregarHistorico() {
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      document.getElementById("historicoLista").innerHTML = lista.length ? "ok" : "";
+    }
+
+    // ── Horímetro final ────────────────────────────────
+
+    function lerHorimetroAtual() {
+      var val = localStorage.getItem("agrisolo_orimetro");
+      if (val) return val;
+      var raw = localStorage.getItem("agrisolo_horimetro_inicial");
+      if (!raw) return "0";
+      try {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === "object" && obj.orimetro) return String(obj.orimetro);
+        if (typeof obj === "string") return obj;
+      } catch (e) { return raw; }
+      return "0";
+    }
+
+    function carregarHorimetroFinal() {
+      var atualVal = localStorage.getItem("agrisolo_orimetro") || "--";
+
+      // Horímetro atual (sempre visível)
+      var elAtual = document.getElementById("horimetroAtualValor");
+      if (elAtual) elAtual.textContent = atualVal;
+
+      // Horário de entrada (sempre visível)
+      var horEntrada = localStorage.getItem("agrisolo_horario_entrada") || "--";
+      var elEntrada = document.getElementById("horarioEntradaDisplay");
+      if (elEntrada) elEntrada.textContent = horEntrada;
+
+      var registro = JSON.parse(localStorage.getItem("agrisolo_horimetro_final_registro") || "null");
+
+      if (registro) {
+        document.getElementById("horimetroFinalForm").style.display = "none";
+        document.getElementById("horimetroFinalInfo").style.display = "";
+
+        // Preenche painel de detalhes
+        var anterior = registro.horimetroInicialAnterior || registro.horimetroInicial || "--";
+        document.getElementById("horimetroAnteriorDisplay").textContent = anterior;
+        document.getElementById("totalTrabalhadoDisplay").textContent   =
+          registro.totalTrabalhado ? (registro.totalTrabalhado + " h") : "--";
+        document.getElementById("dataRegistroDisplay").textContent      = registro.data    || "--";
+        document.getElementById("horarioSaidaDisplay").textContent      = registro.horario || "--";
+
+        // Mantém compatibilidade com elementos ocultos usados pelo handler de impressão
+        var elValor = document.getElementById("horimetroFinalValorExibido");
+        if (elValor) elValor.textContent = registro.horimetroFinal;
+        var elTexto = document.getElementById("horimetroFinalTexto");
+        if (elTexto) elTexto.innerHTML =
+          "<strong>Horímetro anterior:</strong> " + anterior + "<br>" +
+          "<strong>Total trabalhado:</strong> " + registro.totalTrabalhado + " h<br>" +
+          "<strong>Data:</strong> " + registro.data + "<br>" +
+          "<strong>Horário:</strong> " + registro.horario;
+      } else {
+        document.getElementById("horimetroFinalForm").style.display = "";
+        document.getElementById("horimetroFinalInfo").style.display = "none";
+
+        // Limpa painel de detalhes
+        ["horimetroAnteriorDisplay","totalTrabalhadoDisplay",
+         "dataRegistroDisplay","horarioSaidaDisplay"].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = "--";
+        });
+      }
+    }
+
+    // ── Inicialização ──────────────────────────────────
+
+    carregarHistorico();
+    verificarEmAndamento();
+    carregarHorimetroFinal();
+    atualizarEstadoBotaoVoltar();
+
+    // ── Observação código 183 ──────────────────────────
+
+    document.getElementById("codigoSelect").addEventListener("change", function() {
+      var grupoObs = document.getElementById("grupoObservacao");
+      if (this.value.indexOf("183") !== -1) {
+        grupoObs.style.display = "";
+      } else {
+        grupoObs.style.display = "none";
+        document.getElementById("observacaoCarregamento").value = "";
+      }
+    });
+
+    // ── Botão: Registrar início ────────────────────────
+
+    document.getElementById("btnInicio").addEventListener("click", function() {
+      var codigo = document.getElementById("codigoSelect").value;
+      if (!codigo) {
+        alert("Selecione um código antes de registrar.");
+        return;
+      }
+
+      var agora = new Date();
+      var data  = agora.toLocaleDateString("pt-BR");
+      var horarioInicio = agora.toLocaleTimeString("pt-BR", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      var observacao = codigo.indexOf("183") !== -1
+        ? document.getElementById("observacaoCarregamento").value.trim()
+        : "";
+
+      var novoApontamento = {
+        usuario: usuario, cracha: cracha, turno: turno,
+        horimetroInicial: orimetro,
+        codigo: codigo, data: data,
+        horarioInicio: horarioInicio, horarioFinal: "",
+        observacao: observacao, status: "em_andamento"
+      };
+
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      lista.push(novoApontamento);
+      localStorage.setItem("agrisolo_lista_apontamentos", JSON.stringify(lista));
+
+      mostrarFaseFinal(novoApontamento);
+      carregarHistorico();
+      atualizarEstadoBotaoVoltar();
+    });
+
+    // ── Botão: Registrar final do serviço ──────────────
+
+    document.getElementById("btnFinal").addEventListener("click", function() {
+      var horarioFinal = document.getElementById("horarioFinal").value;
+      if (!horarioFinal) {
+        alert("Informe o horário final.");
+        return;
+      }
+
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      var idx   = lista.findIndex(function(a) { return a.status === "em_andamento"; });
+
+      if (idx === -1) {
+        alert("Nenhum apontamento em andamento encontrado.");
+        return;
+      }
+
+      lista[idx].horarioFinal = horarioFinal;
+      lista[idx].status       = "finalizado";
+      localStorage.setItem("agrisolo_lista_apontamentos", JSON.stringify(lista));
+
+      document.getElementById("codigoSelect").value = "";
+      mostrarFaseInicio();
+      carregarHistorico();
+      atualizarEstadoBotaoVoltar();
+      alert("Apontamento registrado com sucesso.");
+    });
+
+    // ── Botão: Registrar horímetro final ──────────────
+
+    document.getElementById("btnRegistrarHorimetroFinal").addEventListener("click", function() {
+      var valorStr = document.getElementById("horimetroFinal").value.trim().replace(",", ".");
+      if (!valorStr) { alert("Informe o horímetro final."); return; }
+
+      var valor = Number(valorStr);
+      if (isNaN(valor)) { alert("Informe um horímetro válido."); return; }
+
+      var inicialStr = lerHorimetroAtual();
+      var inicial    = Number(String(inicialStr).replace(",", "."));
+
+      if (valor < inicial) {
+        alert("O horímetro final não pode ser menor que o horímetro inicial.");
+        return;
+      }
+
+      var diff  = valor - inicial;
+      var total = Number.isInteger(diff) ? String(diff) : diff.toFixed(2);
+
+      var agora   = new Date();
+      var data    = agora.toLocaleDateString("pt-BR");
+      var horario = agora.toLocaleTimeString("pt-BR", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+
+      var registro = {
+        horimetroFinal: valorStr,
+        horimetroInicial: inicialStr,
+        horimetroInicialAnterior: inicialStr,
+        totalTrabalhado: total,
+        data: data, horario: horario,
+        usuario: usuario, cracha: cracha, turno: turno
+      };
+
+      localStorage.setItem("agrisolo_horimetro_final", valorStr);
+      localStorage.setItem("agrisolo_horimetro_final_registro", JSON.stringify(registro));
+
+      var historicoCiclos = JSON.parse(localStorage.getItem("agrisolo_historico_horimetro") || "[]");
+      historicoCiclos.push({
+        horimetroInicialAnterior: inicialStr,
+        horimetroFinalRegistrado: valorStr,
+        totalTrabalhado: total,
+        data: data, horario: horario,
+        usuario: usuario, cracha: cracha, turno: turno
+      });
+      localStorage.setItem("agrisolo_historico_horimetro", JSON.stringify(historicoCiclos));
+
+      localStorage.setItem("agrisolo_orimetro", valorStr);
+      localStorage.setItem("agrisolo_horimetro_inicial", valorStr);
+
+      orimetro = valorStr;
+      document.getElementById("dadosOrimetro").textContent      = valorStr;
+      document.getElementById("horimetroInicialRef").textContent = valorStr;
+      document.getElementById("horimetroFinal").value = "";
+
+      carregarHorimetroFinal();
+    });
+
+    // ── Botão: Alterar horímetro final ────────────────
+
+    document.getElementById("btnAlterarHorimetroFinal").addEventListener("click", function() {
+      var valorAtual = localStorage.getItem("agrisolo_horimetro_final") || "";
+      document.getElementById("horimetroFinal").value = valorAtual;
+      document.getElementById("horimetroFinalInfo").style.display = "none";
+      document.getElementById("horimetroFinalForm").style.display = "";
+    });
+
+    // ── Botão: Voltar ──────────────────────────────────
+
+    function atualizarEstadoBotaoVoltar() {
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      var emAndamento = lista.some(function(a) { return a.status === "em_andamento"; });
+      var btn = document.getElementById("btnVoltar");
+
+      if (emAndamento) {
+        btn.classList.add("bloqueado");
+        btn.textContent = "Finalizar primeiro";
+      } else {
+        btn.classList.remove("bloqueado");
+        btn.textContent = "Voltar";
+      }
+    }
+
+    document.getElementById("btnVoltar").addEventListener("click", function() {
+      var lista = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      var emAndamento = lista.some(function(a) { return a.status === "em_andamento"; });
+      if (emAndamento) {
+        alert("Finalize o apontamento em andamento antes de voltar para a tela inicial.");
+        return;
+      }
+      window.location.href = "index.html";
+    });
+
+    // ── Botão: Histórico ───────────────────────────────
+
+    document.getElementById("btnHistorico").addEventListener("click", function() {
+      window.location.href = "historico.html";
+    });
+
+    // ── Botão: Salvar (Enviar para planilha) ──────────
+
+    document.getElementById("btnImprimir").addEventListener("click", function() {
+      var crachaPrint  = localStorage.getItem("agrisolo_cracha")  || "--";
+      var usuarioPrint = localStorage.getItem("agrisolo_usuario") || "--";
+      var turnoPrint   = localStorage.getItem("agrisolo_turno")   || "--";
+      var lista        = JSON.parse(localStorage.getItem("agrisolo_lista_apontamentos") || "[]");
+      var ciclos       = JSON.parse(localStorage.getItem("agrisolo_historico_horimetro") || "[]");
+      var registroFinal = JSON.parse(localStorage.getItem("agrisolo_horimetro_final_registro") || "null");
+
+      var horAnterior = "--", horFinal = "--", totalTrab = "--", dataReg = "--", horarioReg = "--";
+
+      if (ciclos.length > 0) {
+        var ultimo = ciclos[ciclos.length - 1];
+        horAnterior = ultimo.horimetroInicialAnterior || "--";
+        horFinal    = ultimo.horimetroFinalRegistrado || "--";
+        totalTrab   = ultimo.totalTrabalhado || "--";
+        dataReg     = ultimo.data || "--";
+        horarioReg  = ultimo.horario || "--";
+      } else if (registroFinal) {
+        horAnterior = registroFinal.horimetroInicialAnterior || registroFinal.horimetroInicial || "--";
+        horFinal    = registroFinal.horimetroFinal || "--";
+        totalTrab   = registroFinal.totalTrabalhado || "--";
+        dataReg     = registroFinal.data || "--";
+        horarioReg  = registroFinal.horario || "--";
+      }
+
+      var agora    = new Date();
+      var geradoEm = agora.toLocaleDateString("pt-BR") + " " +
+        agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      var linhas = "";
+      if (lista.length === 0) {
+        linhas = '<tr><td colspan="6" style="text-align:center;">Nenhum apontamento registrado.</td></tr>';
+      } else {
+        lista.forEach(function(a) {
+          var inicio = a.horarioInicio || a.horario || "--";
+          var fim    = a.horarioFinal  ? a.horarioFinal : "Em aberto";
+          var status = a.status === "em_andamento" ? "Em andamento"
+                     : a.status === "finalizado"   ? "Finalizado" : "--";
+          var obs    = (a.observacao && a.observacao.trim()) ? a.observacao : "--";
+          linhas +=
+            "<tr><td>" + (a.data||"--") + "</td><td>" + (a.codigo||"--") + "</td>" +
+            "<td>" + inicio + "</td><td>" + fim + "</td>" +
+            "<td>" + status + "</td><td>" + obs + "</td></tr>";
+        });
+      }
+
+      document.getElementById("areaImpressao").innerHTML =
+        '<div class="print-titulo">Relatório de Apontamentos - Agrisolo</div>' +
+        '<div class="print-info">' +
+          '<strong>Crachá:</strong> ' + crachaPrint + ' &nbsp;&nbsp; ' +
+          '<strong>Usuário:</strong> ' + usuarioPrint + ' &nbsp;&nbsp; ' +
+          '<strong>Turno:</strong> ' + turnoPrint + '<br>' +
+          '<strong>Horímetro anterior:</strong> ' + horAnterior + ' &nbsp;&nbsp; ' +
+          '<strong>Horímetro final:</strong> ' + horFinal + ' &nbsp;&nbsp; ' +
+          '<strong>Total trabalhado:</strong> ' + totalTrab + ' h<br>' +
+          '<strong>Data do registro:</strong> ' + dataReg + ' &nbsp;&nbsp; ' +
+          '<strong>Horário:</strong> ' + horarioReg +
+        '</div>' +
+        '<div class="print-subtitulo">Serviços / Apontamentos</div>' +
+        '<table class="print-tabela"><thead><tr>' +
+          '<th>Data</th><th>Serviço / Código</th><th>Início</th>' +
+          '<th>Final</th><th>Status</th><th>Observação</th>' +
+        '</tr></thead><tbody>' + linhas + '</tbody></table>' +
+        '<p class="print-rodape">Gerado em: ' + geradoEm + '</p>';
+
+      window.print();
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+
+  <div id="areaImpressao"></div>
+</body>
+</html>
